@@ -1,0 +1,11 @@
+.env
+client_secret.json
+token.json
+data/raw/
+data/processed/
+data/review/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log

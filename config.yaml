@@ -1,0 +1,46 @@
+# 채널 컨셉 / 파이프라인 설정
+channel:
+  # 채널 주제 — 메타데이터/자막 에이전트가 "주제에서 벗어나지 않게" 판단하는 기준
+  topic: "해외 밈 / 한국 유행 영상 모음"
+  # 자막/메타데이터 언어
+  caption_language: "ja"   # 일본어 자막
+  ui_language: "ko"        # 로그/검수 노트 언어
+
+sourcing:
+  # 검색 키워드 (소싱 에이전트가 이 키워드들로 CC 영상 탐색)
+  queries:
+    - "funny meme"
+    - "viral moment"
+    - "korean trend"
+  # CC 라이선스만 허용 (저작권 안전장치 — 끄지 말 것 권장)
+  creative_commons_only: true
+  max_candidates: 20
+  # 쇼츠 적합도 최소 점수 (0~100), 미만이면 탈락
+  min_score: 60
+  # 원본 영상 최대 길이(초) — 너무 긴 건 제외
+  max_source_duration: 600
+
+editing:
+  target_width: 1080
+  target_height: 1920
+  max_duration: 58        # 쇼츠 길이 (60초 미만)
+  # 가로 영상을 세로로 만들 때: "blur"(배경 블러 패딩) 또는 "crop"(가운데 크롭)
+  fit_mode: "blur"
+
+subtitle:
+  whisper_model: "small"  # tiny/base/small/medium/large-v3
+  # 자막 스타일 (어그로용 — 큼직하고 눈에 띄게)
+  font_size: 18
+  primary_color: "&H00FFFFFF"   # 흰색
+  outline_color: "&H00000000"   # 검정 외곽선
+  outline: 3
+
+llm:
+  # per-video 호출이 많으므로 비용 효율 모델 기본값
+  model: "claude-sonnet-4-6"
+  # 화제성/적합도 판단 등 더 똑똑해야 할 때 쓰는 모델
+  judge_model: "claude-sonnet-4-6"
+
+review:
+  # 검수 후 사람이 승인하면 업로드. 자동 업로드는 기본 비활성.
+  auto_upload: false
